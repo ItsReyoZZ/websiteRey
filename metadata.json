@@ -1,0 +1,6 @@
+{
+  "name": "CeresSMP",
+  "description": "Website resmi CeresSMP - Server Minecraft Survival Economy Semi RPG premium dengan dukungan crossplay Java & Bedrock.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

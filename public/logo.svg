@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="blue-purple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="50%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+    <linearGradient id="gold-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="50%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#fef08a" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+    </radialGradient>
+    
+    <!-- Glow Filters -->
+    <filter id="neon-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Ambient Glow Background (Transparent, subtle) -->
+  <circle cx="256" cy="256" r="240" fill="url(#glow)" />
+
+  <!-- Outer Ring -->
+  <circle cx="256" cy="256" r="220" fill="none" stroke="url(#blue-purple)" stroke-width="4" filter="url(#neon-glow)" opacity="0.8" />
+  
+  <!-- Outer Intersecting Squares / Runes (Rotating Star Effect) -->
+  <g stroke="url(#blue-purple)" stroke-width="2" fill="none" opacity="0.6">
+    <rect x="116" y="116" width="280" height="280" rx="20" transform="rotate(0 256 256)" />
+    <rect x="116" y="116" width="280" height="280" rx="20" transform="rotate(45 256 256)" />
+  </g>
+
+  <!-- Inner Ring -->
+  <circle cx="256" cy="256" r="170" fill="none" stroke="url(#gold-grad)" stroke-width="3" stroke-dasharray="8 6" opacity="0.9" />
+
+  <!-- Shield Shape in Center -->
+  <path d="M 256,120 
+           C 310,120 350,140 370,180 
+           C 370,270 320,330 256,380 
+           C 192,330 142,270 142,180 
+           C 162,140 202,120 256,120 Z" 
+        fill="none" 
+        stroke="url(#blue-purple)" 
+        stroke-width="5" 
+        filter="url(#neon-glow)" />
+
+  <!-- Inner Shield Accent Line -->
+  <path d="M 256,135 
+           C 298,135 330,151 346,182 
+           C 346,252 306,305 256,348 
+           C 206,305 166,252 166,182 
+           C 182,151 214,135 256,135 Z" 
+        fill="#050507" 
+        fill-opacity="0.85"
+        stroke="url(#gold-grad)" 
+        stroke-width="2" />
+
+  <!-- Celestial Wings inside shield -->
+  <path d="M 175,200 C 190,170 230,180 256,220 C 282,180 322,170 337,200 C 350,225 320,270 256,300 C 192,270 162,225 175,200 Z" 
+        fill="none" 
+        stroke="url(#blue-purple)" 
+        stroke-width="2" 
+        opacity="0.5" />
+
+  <!-- Central Sword Motif (RPG element) -->
+  <g transform="translate(256, 240)">
+    <!-- Blade -->
+    <path d="M -6,-95 L 6,-95 L 8,10 L 0,25 L -8,10 Z" fill="url(#blue-purple)" filter="url(#neon-glow)" />
+    <line x1="0" y1="-95" x2="0" y2="20" stroke="url(#gold-grad)" stroke-width="1.5" />
+    
+    <!-- Crossguard -->
+    <path d="M -30,-5 C -20,-15 20,-15 30,-5 C 20,2 -20,2 -30,-5 Z" fill="url(#gold-grad)" />
+    
+    <!-- Grip & Pommel -->
+    <rect x="-4" y="5" width="8" height="30" rx="2" fill="url(#blue-purple)" />
+    <circle cx="0" cy="40" r="7" fill="url(#gold-grad)" />
+    <circle cx="0" cy="40" r="3" fill="#050507" />
+  </g>
+
+  <!-- Glowing Stars -->
+  <g fill="url(#gold-grad)">
+    <path d="M 256,75 L 259,85 L 269,88 L 259,91 L 256,101 L 253,91 L 243,88 L 253,85 Z" />
+    <path d="M 120,256 L 122,261 L 127,263 L 122,265 L 120,270 L 118,265 L 113,263 L 118,261 Z" />
+    <path d="M 392,256 L 394,261 L 399,263 L 394,265 L 392,270 L 390,265 L 385,263 L 390,261 Z" />
+  </g>
+</svg>
