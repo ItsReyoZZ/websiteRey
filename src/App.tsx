@@ -60,6 +60,57 @@ export default function App() {
 
   const [activePage, setActivePage] = useState<'home' | 'wiki' | 'teams'>('home');
 
+  useEffect(() => {
+    let title = 'CeresSMP | Official Store & Server Minecraft Survival RPG Indonesia';
+    let description = 'CeresSMP adalah Server Minecraft Survival Economy RPG Indonesia. Kunjungi Official Store untuk membeli Rank, Crate, Keys, dan item eksklusif. Server mendukung Java & Bedrock Edition.';
+    let path = '';
+
+    if (activePage === 'wiki') {
+      title = 'Wiki CeresSMP | Official Store & Minecraft Server Guide';
+      description = 'Panduan lengkap sistem CeresSMP: Dungeon, Custom Items, Jobs, Custom Enchantment, Towny, Guild, dan mekanisme RPG seru lainnya di CeresSMP.';
+      path = '/wiki';
+    } else if (activePage === 'teams') {
+      title = 'Teams & Factions | Official Store CeresSMP Minecraft';
+      description = 'Temukan tim, faksi, guild, dan komunitas Minecraft terbaik di CeresSMP Indonesia. Buat kelompokmu dan dominasi perekonomian server.';
+      path = '/teams';
+    }
+
+    // Dynamic Title
+    document.title = title;
+
+    // Dynamic Meta Description
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', description);
+    }
+
+    // Dynamic Open Graph URL, Title, and Description
+    const ogUrl = document.getElementById('og-url');
+    if (ogUrl) ogUrl.setAttribute('content', `https://store.ceressmp.fun${path}`);
+    
+    const ogTitle = document.getElementById('og-title');
+    if (ogTitle) ogTitle.setAttribute('content', title);
+    
+    const ogDesc = document.getElementById('og-desc');
+    if (ogDesc) ogDesc.setAttribute('content', description);
+
+    // Dynamic Twitter Card URL, Title, and Description
+    const twitterUrl = document.getElementById('twitter-url');
+    if (twitterUrl) twitterUrl.setAttribute('content', `https://store.ceressmp.fun${path}`);
+    
+    const twitterTitle = document.getElementById('twitter-title');
+    if (twitterTitle) twitterTitle.setAttribute('content', title);
+    
+    const twitterDesc = document.getElementById('twitter-desc');
+    if (twitterDesc) twitterDesc.setAttribute('content', description);
+
+    // Dynamic Canonical link
+    const canonicalLink = document.getElementById('canonical-link');
+    if (canonicalLink) {
+      canonicalLink.setAttribute('href', `https://store.ceressmp.fun${path}`);
+    }
+  }, [activePage]);
+
   const handleScrollTo = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
